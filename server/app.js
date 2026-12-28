@@ -13,6 +13,9 @@ const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
 
+// Trust Render's HTTPS reverse proxy so secure session cookies work in production.
+app.set('trust proxy', 1);
+
 // 1. Security headers (Helmet)
 app.use(helmet());
 

@@ -1,0 +1,99 @@
+/* HomePilot theme: dark, restrained, one accent colour (sage green). */
+:root {
+  --hp-bg: #121416;
+  --hp-bg-2: #1C1F22;
+  --hp-surface: #24272A;
+  --hp-text: #FFFFFF;
+  --hp-text-2: #C4C6C8;
+  --hp-border: #383C40;
+  --hp-accent: #8BAF86;
+  --hp-charcoal: #33373B;
+  --hp-radius: 4px;
+  --hp-error: #E3A5A0;
+}
+
+[data-bs-theme='dark'] {
+  --bs-body-bg: var(--hp-bg);
+  --bs-body-color: var(--hp-text);
+  --bs-secondary-color: var(--hp-text-2);
+  --bs-border-color: var(--hp-border);
+  --bs-link-color: var(--hp-accent);
+  --bs-link-hover-color: #B7CDB3;
+}
+
+body {
+  background: var(--hp-bg);
+  color: var(--hp-text);
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 0.95rem;
+}
+
+a { color: var(--hp-accent); }
+h1, h2, h3 { font-weight: 600; }
+.text-secondary { color: var(--hp-text-2) !important; }
+
+/* ---------- Buttons: one consistent solid style for every action ---------- */
+.btn-hp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  border-radius: var(--hp-radius);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+.btn-hp:focus-visible { outline: 2px solid var(--hp-accent); outline-offset: 2px; }
+.btn-hp:disabled, .btn-hp[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+/* Important actions: solid white, dark text */
+.btn-hp-primary { background: #FFFFFF; color: #121416; border-color: #FFFFFF; }
+.btn-hp-primary:hover:not(:disabled) { background: #E4E6E8; border-color: #E4E6E8; color: #121416; }
+
+/* Secondary actions: solid charcoal, white text */
+.btn-hp-secondary { background: var(--hp-charcoal); color: #FFFFFF; border-color: #4A4F54; }
+.btn-hp-secondary:hover:not(:disabled) { background: #40454A; color: #FFFFFF; }
+
+/* Record actions (View / Edit / Delete): neutral solid, same for all */
+.btn-hp-record { background: #2C3033; color: #E8E9EA; border-color: var(--hp-border); }
+.btn-hp-record:hover:not(:disabled) { background: #383C40; color: #FFFFFF; }
+
+.btn-hp-sm { min-height: 32px; padding: 0.25rem 0.65rem; font-size: 0.82rem; }
+.btn-hp-lg { min-height: 46px; padding: 0.6rem 1.5rem; font-size: 1rem; }
+
+.btn-hp-tab { background: var(--hp-bg-2); color: var(--hp-text-2); border-color: var(--hp-border); border-radius: 0; }
+.btn-hp-tab.active { background: var(--hp-charcoal); color: #FFFFFF; }
+.btn-group .btn-hp-tab:first-child { border-radius: var(--hp-radius) 0 0 var(--hp-radius); }
+.btn-group .btn-hp-tab:last-child { border-radius: 0 var(--hp-radius) var(--hp-radius) 0; }
+
+.hp-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; background: transparent; color: var(--hp-text);
+  border: 1px solid transparent; border-radius: var(--hp-radius); font-size: 1.2rem; text-decoration: none; position: relative;
+}
+.hp-icon-btn:hover { background: var(--hp-charcoal); color: #fff; }
+.hp-icon-btn:focus-visible { outline: 2px solid var(--hp-accent); }
+
+/* ---------- Form controls ---------- */
+.hp-input, .form-select.hp-input {
+  background-color: var(--hp-bg-2);
+  border: 1px solid var(--hp-border);
+  color: var(--hp-text);
+  border-radius: var(--hp-radius);
+  min-height: 38px;
+}
+.hp-input:focus { background-color: var(--hp-bg-2); color: #fff; border-color: var(--hp-accent); box-shadow: 0 0 0 2px rgba(139, 175, 134, 0.25); }
+.hp-input::placeholder { color: #7d8286; }
+.hp-input.is-invalid { border-color: var(--hp-error); background-image: none; }
+.hp-input[type='date'] { color-scheme: dark; }
+.hp-label { font-size: 0.85rem; color: var(--hp-text-2); margin-bottom: 0.3rem; }
+.hp-error { color: var(--hp-error); font-size: 0.82rem; margin-top: 0.25rem; }
+.hp-hint { color: var(--hp-text-2); font-size: 0.82rem; margin-top: 0.25rem; }
+.form-check-input:checked { background-color: var(--hp-accent); border-color: var(--hp-accent); }
+.form-check-input:focus { box-shadow: 0 0 0 2px rgba(139, 175, 134, 0.3); border-color: var(--hp-accent); }

@@ -1,0 +1,12 @@
+/* Print-friendly reports: hide navigation and controls, use black on white */
+@media print {
+  .no-print, .hp-header, .hp-sidebar, .hp-backdrop, .hp-toasts, .hp-page-actions { display: none !important; }
+  .hp-main { margin: 0 !important; padding: 0 !important; }
+  .hp-content { max-width: none; padding: 0; }
+  body, .hp-app { background: #fff !important; color: #000 !important; }
+  .hp-panel, .hp-stat { background: #fff !important; border: 1px solid #999 !important; color: #000 !important; break-inside: avoid; }
+  .hp-table, .hp-table td, .hp-table th { color: #000 !important; border-color: #bbb !important; --bs-table-color: #000; }
+  .hp-stat-top, .hp-page-subtitle, .text-secondary { color: #333 !important; }
+  .hp-print-only { display: block; }
+  .hp-chart { height: 240px; }
+}

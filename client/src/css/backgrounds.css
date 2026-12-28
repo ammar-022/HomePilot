@@ -1,0 +1,130 @@
+/* Photo backgrounds — every container uses its own unique household photograph.
+   Dark overlays control opacity so text, numbers, charts, and tables stay crisp and readable. */
+
+/* ---- Whole application background (subtle, fixed behind all authenticated pages) ---- */
+.hp-app {
+  background:
+    linear-gradient(rgba(18, 20, 22, 0.90), rgba(18, 20, 22, 0.94)),
+    url('/images/app-bg.jpg') center / cover fixed no-repeat,
+    var(--hp-bg);
+}
+
+/* ---- Solid header (prevents scrolled table rows from bleeding through) ---- */
+.hp-header {
+  background: var(--hp-bg-2);
+}
+
+/* ---- Sidebar subtle background wash ---- */
+.hp-sidebar {
+  background:
+    linear-gradient(rgba(28, 31, 34, 0.94), rgba(28, 31, 34, 0.84)),
+    url('/images/sidebar-bg.jpg') center bottom / cover no-repeat,
+    var(--hp-bg-2);
+}
+
+/* ---- Page title banner (each authenticated page passes its own --banner image) ---- */
+.hp-page-header {
+  position: relative;
+  padding: 1.5rem 1.6rem;
+  border: 1px solid var(--hp-border);
+  border-radius: var(--hp-radius);
+  background:
+    linear-gradient(90deg, rgba(18, 20, 22, 0.94) 0%, rgba(18, 20, 22, 0.78) 55%, rgba(18, 20, 22, 0.48) 100%),
+    var(--banner, url('/images/banner-home.jpg')) center / cover no-repeat,
+    var(--hp-bg-2);
+  align-items: center;
+}
+
+/* ---- Small analytic (stat) cards — each card passes its own unique --img ---- */
+.hp-stat {
+  background:
+    linear-gradient(135deg, rgba(24, 27, 30, 0.84), rgba(30, 34, 38, 0.90)),
+    var(--img, none) center / cover no-repeat,
+    var(--hp-surface);
+}
+
+/* ---- Content panels ---- */
+/* Normal pages (tables/forms): translucent surface letting the faint app background show softly */
+.hp-panel {
+  background: rgba(36, 39, 42, 0.92);
+}
+
+/* Chart & table panels with their own ultra-subtle unique photo wash (high dark opacity for readability) */
+.hp-panel-subtle {
+  background:
+    linear-gradient(rgba(30, 33, 36, 0.92), rgba(32, 35, 39, 0.95)),
+    var(--panel-img, none) center / cover no-repeat,
+    var(--hp-surface);
+}
+
+/* Info panels on Home (Recommendations, Alerts, Inventory alerts, Recent activity) */
+.hp-panel-photo {
+  background:
+    linear-gradient(rgba(28, 31, 34, 0.84), rgba(30, 33, 36, 0.91)),
+    var(--panel-img, none) center / cover no-repeat,
+    var(--hp-surface);
+}
+
+/* ---- Auth pages (Login & Register) ---- */
+.hp-auth-form-side {
+  background:
+    linear-gradient(rgba(18, 20, 22, 0.91), rgba(18, 20, 22, 0.95)),
+    url('/images/auth-backdrop.jpg') center / cover no-repeat,
+    var(--hp-bg);
+}
+
+/* ---- Landing page ---- */
+.hp-landing { background: var(--hp-bg); }
+
+.hp-landing-top {
+  background:
+    linear-gradient(180deg, rgba(18, 20, 22, 0.72) 0%, rgba(18, 20, 22, 0.85) 65%, var(--hp-bg) 100%),
+    url('/images/landing-hero-bg.jpg') center / cover no-repeat;
+}
+
+.hp-hero-image { background: var(--hp-surface); }
+
+.hp-feature {
+  background:
+    linear-gradient(rgba(26, 29, 32, 0.82), rgba(28, 31, 34, 0.91)),
+    var(--img, none) center / cover no-repeat,
+    var(--hp-surface);
+}
+
+.hp-photo-grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 992px) { .hp-photo-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.hp-photo-tile {
+  position: relative;
+  min-height: 210px;
+  border: 1px solid var(--hp-border);
+  border-radius: var(--hp-radius);
+  background:
+    linear-gradient(180deg, rgba(18, 20, 22, 0.08) 32%, rgba(18, 20, 22, 0.88) 100%),
+    var(--img, none) center / cover no-repeat,
+    var(--hp-surface);
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+}
+.hp-photo-tile h3 { font-size: 1rem; margin: 0; }
+.hp-photo-tile p { margin: 0.15rem 0 0; font-size: 0.82rem; color: var(--hp-text-2); }
+
+.hp-cta-band {
+  margin-top: 1.25rem;
+  padding: 2.75rem 1.5rem;
+  text-align: center;
+  border: 1px solid var(--hp-border);
+  border-radius: var(--hp-radius);
+  background:
+    linear-gradient(rgba(18, 20, 22, 0.76), rgba(18, 20, 22, 0.86)),
+    url('/images/landing-cta.jpg') center / cover no-repeat;
+}
+.hp-cta-band h2 { margin-bottom: 0.5rem; }
+.hp-cta-band p { color: var(--hp-text-2); }
+
+@media print {
+  .hp-app, .hp-page-header, .hp-stat, .hp-panel, .hp-panel-subtle, .hp-panel-photo {
+    background: #fff !important;
+  }
+}

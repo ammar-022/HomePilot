@@ -1,0 +1,27 @@
+/* Landing page */
+.hp-landing { min-height: 100vh; }
+.hp-landing-nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 1rem 1.25rem; }
+.hp-landing-links { display: flex; gap: 0.5rem; }
+
+.hp-hero { display: grid; grid-template-columns: 1fr; gap: 2rem; max-width: 1200px; margin: 0 auto; padding: 2rem 1.25rem 3rem; align-items: center; }
+@media (min-width: 992px) { .hp-hero { grid-template-columns: 1.05fr 1fr; padding-top: 3rem; } }
+.hp-eyebrow { color: var(--hp-accent); text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.78rem; margin-bottom: 0.75rem; }
+.hp-hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.15; margin-bottom: 1rem; }
+.hp-hero-lead { color: var(--hp-text-2); font-size: 1.05rem; max-width: 52ch; }
+.hp-hero-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.hp-hero-image { border: 1px solid var(--hp-border); border-radius: var(--hp-radius); overflow: hidden; background: var(--hp-surface); min-height: 280px; }
+.hp-hero-image img, .hp-hero-image .hp-img-fallback { width: 100%; height: 100%; min-height: 320px; max-height: 480px; object-fit: cover; display: block; }
+
+.hp-section { max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+.hp-section > h2 { font-size: 1.5rem; margin-bottom: 1.25rem; }
+.hp-feature { height: 100%; padding: 1.25rem; background: var(--hp-surface); border: 1px solid var(--hp-border); border-radius: var(--hp-radius); }
+.hp-feature i { font-size: 1.5rem; color: var(--hp-accent); }
+.hp-feature h3 { font-size: 1.05rem; margin: 0.6rem 0 0.35rem; }
+.hp-feature p { margin: 0; color: var(--hp-text-2); }
+
+.hp-gallery-img { width: 100%; height: 100%; min-height: 280px; max-height: 420px; object-fit: cover; border: 1px solid var(--hp-border); border-radius: var(--hp-radius); display: block; }
+.hp-gallery-text { height: 100%; padding: 1.5rem; background: var(--hp-surface); border: 1px solid var(--hp-border); border-radius: var(--hp-radius); display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; align-items: flex-start; }
+.hp-gallery-text p, .hp-gallery-text li { color: var(--hp-text-2); }
+
+.hp-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; max-width: 1200px; margin: 2rem auto 0; padding: 1.5rem 1.25rem; border-top: 1px solid var(--hp-border); color: var(--hp-text-2); }
+.hp-footer-small { margin-left: auto; font-size: 0.82rem; }

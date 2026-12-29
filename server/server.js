@@ -11,7 +11,7 @@ async function start() {
   try {
     await connectDB();
   } catch (err) {
-    console.error('Could not connect to MongoDB. Is MongoDB Community Server running?');
+    console.error('Could not connect to MongoDB. Check MONGODB_URI and MongoDB Atlas Network Access.');
     console.error(err.message);
     process.exit(1);
   }

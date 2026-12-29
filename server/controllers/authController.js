@@ -46,9 +46,16 @@ const login = asyncHandler(async (req, res) => {
 
 // POST /api/auth/logout
 const logout = (req, res, next) => {
+  const cookieSecure = process.env.COOKIE_SECURE
+    ? process.env.COOKIE_SECURE === 'true'
+    : process.env.NODE_ENV === 'production';
   req.session.destroy((err) => {
     if (err) return next(err);
-    res.clearCookie('homepilot.sid');
+    res.clearCookie('homepilot.sid', {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: cookieSecure,
+    });
     sendSuccess(res, null, 200, { message: 'Logged out.' });
   });
 };

@@ -26,6 +26,10 @@ app.use(requestLogger);
 app.use(express.json({ limit: '100kb' }));
 
 // 4. Sessions stored in MongoDB (connect-mongo). The browser only holds a random session id cookie.
+const cookieSecure = process.env.COOKIE_SECURE
+  ? process.env.COOKIE_SECURE === 'true'
+  : process.env.NODE_ENV === 'production';
+
 app.use(
   session({
     name: 'homepilot.sid',
@@ -36,7 +40,7 @@ app.use(
     cookie: {
       httpOnly: true, // JavaScript in the page cannot read the cookie
       sameSite: 'lax', // not sent on cross-site POSTs
-      secure: process.env.COOKIE_SECURE === 'true', // set true when using HTTPS
+      secure: cookieSecure, // true over HTTPS in production
       maxAge: 1000 * 60 * 60 * 24 * 7,
     },
   })
